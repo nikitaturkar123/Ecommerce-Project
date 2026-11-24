@@ -66,6 +66,8 @@
 
 
 
+
+
 import express from 'express';
 import Cart from '../models/Cart.js';
 import Product from '../models/product.js';
@@ -93,12 +95,43 @@ router.post('/add', async (req, res) => {
 // 2. GET cart - yehi missing tha, isiliye 404 aa raha tha
 router.get('/:userId', async (req, res) => {
   try {
-    const cart = await Cart.findOne({ userId: req.params.userId });
+    const cart = await Cart.findOne({ userId: req.params.userId }).populate("items.productId");
     if (!cart) return res.json({ items: [] });
     res.json(cart);
   } catch (e) {
     res.status(500).json({ message: e.message });
   }
 });
+
+
+// 3. UPDATE quantity
+router.post('/update', async (req, res) => {
+  try {
+    const { userId, productId, quantity } = req.body;
+    const cart = await Cart.findOne({ userId });
+    if (!cart) return res.json({ items: [] });
+    const item = cart.items.find(i => i.productId.toString() === productId);
+    if (item) item.quantity = quantity;
+    await cart.save();
+    res.json(cart);
+  } catch (e) {
+    res.status(500).json({ message: e.message });
+  }
+});
+
+// 4. REMOVE item
+router.post('/remove', async (req, res) => {
+  try {
+    const { userId, productId } = req.body;
+    const cart = await Cart.findOne({ userId });
+    if (!cart) return res.json({ items: [] });
+    cart.items = cart.items.filter(i => i.productId.toString() !== productId);
+    await cart.save();
+    res.json(cart);
+  } catch (e) {
+    res.status(500).json({ message: e.message });
+  }
+});
+
 
 export default router;

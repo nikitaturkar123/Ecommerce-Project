@@ -25,7 +25,13 @@ export default function Login() {
       console.log(res,"data");
       //Save Token to localStorage
       localStorage.setItem("token",res.data.token);
-      localStorage.setItem("userId",res.data.user._id);
+      localStorage.setItem("userId",res.data.user.id);
+
+      // localStorage.setItem("user", JSON.stringify(res.data.user));
+      // localStorage.setItem("userId", res.data.user._id); // <-- ye line add karo  
+
+
+
 
       setMsg("Login Successful");
       //Redirect to Home Page after 1 second
@@ -78,3 +84,49 @@ export default function Login() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+// const handleSubmit = async (e) => {
+//   e.preventDefault();
+//   try {
+//     const res = await api.post("/auth/login", form);
+//     console.log("LOGIN RESPONSE:", res.data); // isko console me dekhna
+
+//     // Backend kabhi user bhejta hai, kabhi direct user object - dono handle karo
+//     const user = res.data.user || res.data;
+//     const userId = user?._id || user?.id;
+
+//     console.log("SAVED USER:", user);
+//     console.log("SAVED USERID:", userId);
+
+//     if (!userId || userId === "undefined") {
+//       setMsg("Login me userId nahi mila - Backend check karo");
+//       return;
+//     }
+
+//     // Pehle purana kharab data saaf karo
+//     localStorage.clear();
+//     localStorage.setItem("user", JSON.stringify(user));
+//     localStorage.setItem("userId", userId);
+//     if (res.data.token) {
+//       localStorage.setItem("token", res.data.token);
+//     }
+
+//     setMsg("Login Successful");
+//     setTimeout(() => {
+//       navigate("/");
+//     }, 1000);
+//   } catch (err) {
+//     setMsg(err.response?.data?.message || "An error occurred");
+//   }
+// };

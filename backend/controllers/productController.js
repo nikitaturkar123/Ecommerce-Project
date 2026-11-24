@@ -14,26 +14,65 @@ export const createProduct = async (req, res) => {
 };
 
 // Get all products
+// export const getProducts = async (req, res) => {
+//     try {
+//         const {search, category} = req.query;
+
+//         let filter = {};
+
+//         if (search) {
+//             filter.title = { $regex: search, $options: 'i' }; // Case-insensitive search
+//         }
+
+//         if (category) {
+//             filter.category = category;
+//         }
+
+//         const products = await Product.find(filter).sort({ createdAt: -1 });
+//         res.json(products);
+//     } catch (error) {
+//         res.status(500).json({ message: 'Server Error', error });
+//     }
+// };
+
+
 export const getProducts = async (req, res) => {
     try {
-        const {search, category} = req.query;
+        const { search = "", category = "" } = req.query;
 
-        let filter = {};
+        const filter = {};
 
-        if (search) {
-            filter.title = { $regex: search, $options: 'i' }; // Case-insensitive search
+        if (search.trim()) {
+            filter.title = {
+                $regex: search.trim(),
+                $options: "i"
+            };
         }
 
-        if (category) {
-            filter.category = category;
+        if (category.trim()) {
+            filter.category = category.trim();
         }
 
-        const products = await Product.find(filter).sort({ createdAt: -1 });
-        res.json(products);
+        const products = await Product.find(filter);
+
+        res.status(200).json(products);
+
     } catch (error) {
-        res.status(500).json({ message: 'Server Error', error });
+        console.error("GET PRODUCTS ERROR:", error);
+
+        res.status(500).json({
+            message: error.message
+        });
     }
 };
+
+
+
+
+
+
+
+
 
 //Update a product
 export const updateProduct = async (req, res) => {

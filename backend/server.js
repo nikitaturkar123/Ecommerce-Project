@@ -1,3 +1,38 @@
+// import express from 'express';
+// import cors from 'cors';
+// import dotenv from 'dotenv';
+// import connectDB from './config/db.js';
+// import authRoutes from './routes/authRoutes.js';
+// import productRoutes from './routes/productRoutes.js';
+// import cartRoutes from './routes/cart.js';
+// import addressRoutes from './routes/address.js';
+// import orderRoutes from './routes/order.js';
+
+// // dotenv.config();
+
+// dotenv.config({ path: './.env'});
+// console.log("MONGO_URI IS: ",process.env.MONGO_URI);
+
+// const app = express();
+
+// app.use(cors());
+// app.use(express.json());
+// app.use('/api/auth', authRoutes);
+// app.use('/api/products', productRoutes);
+// app.use('/cart', cartRoutes);
+// app.use('/api/address', addressRoutes);
+// app.use('/api/order',orderRoutes )
+
+// app.get('/', (req, res) => {
+//     res.send('API is running...');
+// });
+
+// connectDB();
+
+// app.listen(5001, () => {
+//     console.log('Server is running on port 5001');
+// });
+
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -8,10 +43,7 @@ import cartRoutes from './routes/cart.js';
 import addressRoutes from './routes/address.js';
 import orderRoutes from './routes/order.js';
 
-// dotenv.config();
-
-dotenv.config({ path: './.env'});
-console.log("MONGO_URI IS: ",process.env.MONGO_URI);
+dotenv.config();
 
 const app = express();
 
